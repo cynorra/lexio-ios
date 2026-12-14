@@ -1,0 +1,53 @@
+name: lexio
+description: Legal practice quizzes and trial simulations.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.8
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: 5.1.0
+  firebase_auth: 7.0.1
+  cloud_firestore: 7.1.0
+  google_sign_in: 7.2.0
+  google_mobile_ads: 9.2.0
+  shared_preferences: 2.5.5
+  share_plus: 13.3.1
+  flutter_local_notifications: 22.3.3
+  timezone: ^0.11.2
+  in_app_review: ^2.0.11
+  flutter_widget_from_html_core: ^0.17.0
+  flutter_localizations:
+    sdk: flutter
+  url_launcher: ^6.3.2
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  fake_cloud_firestore: 4.5.0
+  firebase_auth_mocks: 0.16.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/app_icon_512.png
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/sans_regular.ttf
+        - asset: assets/fonts/sans_medium.ttf
+          weight: 500
+        - asset: assets/fonts/sans_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/sans_bold.ttf
+          weight: 700
+    - family: Newsreader
+      fonts:
+        - asset: assets/fonts/serif_regular.ttf
+        - asset: assets/fonts/serif_medium.ttf
+          weight: 500
+        - asset: assets/fonts/serif_bold.ttf
+          weight: 700
