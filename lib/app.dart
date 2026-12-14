@@ -6,7 +6,9 @@ import 'screens/cases.dart';
 import 'screens/leaderboard.dart';
 import 'screens/login.dart';
 import 'screens/profile.dart';
+import 'screens/quiz.dart';
 import 'screens/study.dart';
+import 'shots.dart';
 import 'strings.dart';
 import 'theme.dart';
 
@@ -47,7 +49,16 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  int _tab = 0;
+  int _tab = shot == 'study' ? 1 : 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (shot == 'quiz') {
+      WidgetsBinding.instance.addPostFrameCallback((_) =>
+          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const QuizScreen(QuizMode.daily))));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

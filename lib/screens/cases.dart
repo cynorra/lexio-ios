@@ -4,6 +4,7 @@ import '../ads.dart';
 import '../app.dart';
 import '../logic.dart';
 import '../models.dart';
+import '../shots.dart';
 import '../strings.dart';
 import '../theme.dart';
 import 'exam.dart';
@@ -41,6 +42,7 @@ class CasesScreen extends StatelessWidget {
         failed: t('cases_load_failed'),
         empty: t('case_list_empty'),
         builder: (context, cases) => Column(children: [
+          if (shot == 'case') _OpenFirst(cases.first),
           for (final c in cases)
             Panel(
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CaseScreen(c))),
@@ -174,4 +176,25 @@ class CaseScreen extends StatelessWidget {
           _role(context, false),
         ]),
       );
+}
+
+/// Screenshot mode only: opens a case as soon as the list has loaded.
+class _OpenFirst extends StatefulWidget {
+  const _OpenFirst(this.lawCase);
+  final LawCase lawCase;
+
+  @override
+  State<_OpenFirst> createState() => _OpenFirstState();
+}
+
+class _OpenFirstState extends State<_OpenFirst> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => CaseScreen(widget.lawCase))));
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }

@@ -10,6 +10,7 @@ import 'ads.dart';
 import 'app.dart';
 import 'data.dart';
 import 'model.dart';
+import 'shots.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +20,14 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final model = AppModel(prefs, Repository(), Account(),
       deviceLanguage: PlatformDispatcher.instance.locale.languageCode);
+  if (screenshotMode) {
+    final turkish = shotLanguage == 'tr';
+    await model.setLanguage(turkish ? 'tr' : 'en');
+    await model.setCountry(turkish ? 'TR' : 'US');
+    await model.continueAsGuest();
+  }
   runApp(LexioApp(model));
+  if (screenshotMode) return;
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     if (model.account.member != null) {
       model.sync();
