@@ -172,6 +172,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (Ads.privacyOptionsRequired)
         ListTile(title: Text(t('btn_ad_privacy')), onTap: Ads.showPrivacyOptions),
       ListTile(title: Text(t('btn_privacy_policy')), onTap: () => launchUrl(Uri.parse(privacyUrl))),
+      ListTile(title: Text(t('btn_contact')), onTap: () => launchUrl(Uri(scheme: 'mailto', path: supportEmail, query: 'subject=Lexio'))),
       if (user != null) ...[
         ListTile(title: Text(t('btn_sign_out')), onTap: m.signOut),
         ListTile(
